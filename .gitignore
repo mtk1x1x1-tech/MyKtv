@@ -1,0 +1,11 @@
+# Chrome 載入未封裝擴充功能時自動產生（rules.json 的編譯結果），不進版控
+_metadata/
+
+# 量測／除錯用的暫存腳本
+tmp-*.mjs
+tmp-*.html
+
+# 系統檔案
+Thumbs.db
+.DS_Store
+desktop.ini

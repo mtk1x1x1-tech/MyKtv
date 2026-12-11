@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>MyKtv</title>
+  </head>
+  <body>
+    <header>
+      <div class="logo">KTV</div>
+      <div class="head-text">
+        <div class="name">MyKtv</div>
+        <div class="sub" id="sub">YouTube KTV 字幕 · 伴奏</div>
+      </div>
+    </header>
+
+    <section id="panel" class="off">
+      <div class="row">
+        <span class="lab">KTV 模式</span>
+        <label class="switch">
+          <input type="checkbox" id="enabled" />
+          <span class="slider"></span>
+        </label>
+        <span class="val" id="lines">—</span>
+      </div>
+
+      <div class="row">
+        <span class="lab">字幕校正</span>
+        <button class="btn" data-offset="-0.1">−0.1s</button>
+        <span class="val" id="offset">±0.0s</span>
+        <button class="btn" data-offset="0.1">+0.1s</button>
+      </div>
+
+      <div class="row">
+        <span class="lab">Key</span>
+        <button class="btn" data-key="-1">♭</button>
+        <span class="val" id="key">0</span>
+        <button class="btn" data-key="1">♯</button>
+      </div>
+
+      <div class="row">
+        <span class="lab">速度</span>
+        <input type="range" id="speed" min="50" max="150" step="1" value="100" />
+        <span class="val" id="speedVal">1.00x</span>
+      </div>
+
+      <div class="row">
+        <span class="lab">去人聲</span>
+        <input type="range" id="voice" min="0" max="100" step="1" value="0" />
+        <span class="val" id="voiceVal">0%</span>
+      </div>
+
+      <div class="row actions">
+        <button class="btn primary" id="refetch">重新抓取歌詞</button>
+        <button class="btn" id="openOptions" title="字幕大小／顏色、簡繁轉換、歌詞來源">⚙ 設定</button>
+      </div>
+    </section>
+
+    <footer id="status">在 YouTube 影片頁開啟</footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

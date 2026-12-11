@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "MyKtv — YouTube KTV 字幕與伴奏",
+  "version": "0.3.3",
+  "description": "在 YouTube 播放影片時顯示 KTV 字幕、簡體轉繁體、去人聲伴奏、升降 Key、變速，並把歌詞與參數存到本機。",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "unlimitedStorage", "declarativeNetRequestWithHostAccess"],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "https://lrclib.net/*",
+    "https://music.163.com/*",
+    "https://c.y.qq.com/*",
+    "https://lyrics.kugou.com/*",
+    "https://api.lyrics.ovh/*"
+  ],
+  "optional_host_permissions": ["*://*/*"],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "lyrics_referer", "enabled": true, "path": "rules.json" }
+    ]
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": [
+        "src/settings.js",
+        "src/hanzi.js",
+        "src/hanzi-phrases.js",
+        "src/content/lrc.js",
+        "src/content/overlay.js",
+        "src/content/content.js"
+      ],
+      "css": ["src/content/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["src/page/bridge.js"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "MyKtv",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

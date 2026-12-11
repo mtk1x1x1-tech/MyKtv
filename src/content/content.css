@@ -1,0 +1,14 @@
+/* MyKtv 注入頁面的樣式（只負責掛載點，其餘樣式在 Shadow DOM 內） */
+#myktv-host {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  contain: layout style;
+}
+
+/* 播放器進入全螢幕時，確保歌詞層跟著放大（YouTube 會把 #movie_player 設為 fullscreen 元素） */
+#movie_player:fullscreen #myktv-host,
+#movie_player:-webkit-full-screen #myktv-host {
+  z-index: 2147483000;
+}
